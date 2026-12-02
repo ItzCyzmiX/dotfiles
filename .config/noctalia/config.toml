@@ -158,41 +158,29 @@ pipe_to_command = true
 save_to_file = false
 
 [[shell.session.actions]]
-action = "lock"
-command = "sh -c 'pidof hyprlock || hyprlock'"
-countdown_seconds = 0.0
-enabled = true
-variant = "default"
-
-[[shell.session.actions]]
 action = "command"
-command = "pidof hyprlock || hyprlock"
-countdown_seconds = 0.0
-enabled = true
-glyph = "lock-password"
-label = "Lock"
-variant = "default"
-
-[[shell.session.actions]]
-action = "lock_and_suspend"
-command = "systemctl suspend"
-countdown_seconds = 0.0
-enabled = true
-variant = "default"
-
-[[shell.session.actions]]
-action = "command"
-command = "hyprlock & sleep 1 && systemctl suspend"
+command = "/home/cyzmix/.local/bin/lock-live.sh & systemctl suspend"
 countdown_seconds = 0.0
 enabled = true
 glyph = "zzz"
 label = "Sleep"
+shortcut = "4"
+variant = "default"
+
+[[shell.session.actions]]
+action = "command"
+command = "/home/cyzmix/.local/bin/lock-live.sh"
+countdown_seconds = 0.0
+enabled = true
+glyph = "lock-password"
+label = "Log Out"
+shortcut = "3"
 variant = "default"
 
 [[shell.session.actions]]
 action = "logout"
 countdown_seconds = 0.0
-enabled = true
+enabled = false
 shortcut = "2"
 variant = "default"
 
