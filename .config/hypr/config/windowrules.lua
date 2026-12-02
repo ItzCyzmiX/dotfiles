@@ -144,5 +144,3 @@ hl.layer_rule({
     blur = true,
     blur_popups = true,
 })
-
-hl.layer_rule({ match = { namespace = "mpvpaper" }, no_anim = true })

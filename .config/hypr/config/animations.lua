@@ -8,6 +8,8 @@ hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1 }
 hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
 hl.curve("overshoot", { type = "bezier", points = { { 0.5, 0.9 }, { 0.1, 1.1 } } })
 
+hl.curve("easeOut", { type = "bezier", points = { { 0.16, 1 }, { 0.3, 1 } } })
+
 -- Default springs
 hl.curve("easy", { type = "spring", mass = 1, stiffness = 500, dampening = 35 })
 hl.curve("rubber", { type = "spring", mass = 1, stiffness = 200, dampening = 15 })
@@ -18,3 +20,8 @@ hl.animation({ leaf = "windows", enabled = true, speed = 3, spring = "easy", sty
 hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "quick", style = "slidefade" })
 hl.animation({ leaf = "specialWorkspaceIn", enabled = true, speed = 2, bezier = "quick", style = "slide top" })
 hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 2, bezier = "quick", style = "slide bottom" })
+
+-- hl.animation({ leaf = "layersOut", enabled = true, speed = 3, curve = "easeOut", bezier = "quick", style = "fade" })
+-- hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 3, curve = "easeOut", bezier = "quick" })
+
+hl.layer_rule({ match = { namespace = "mpvpaper" }, animation = "fade" })
