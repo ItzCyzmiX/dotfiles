@@ -1,104 +1,275 @@
 [accessibility]
-ui_scale = 1.20
+ui_scale = 0.8500000052154064
+
+[audio]
+enable_sounds = false
+enable_volume_sounds = false
+sound_volume = 0.41999999061226845
 
 [bar.default]
-center = [ "workspaces", "spacer_1", "active_window" ]
-concave_edge_corners = true
-end = [ "media", "spacer_1", "tray", "notifications", "network", "volume", "session" ]
-margin_edge = 0
+background_opacity = 0.0
+capsule = true
+capsule_border = "primary"
+capsule_border_width = 0.0
+capsule_padding = 11.0
+capsule_radius = 14
+capsule_thickness = 0.819999985396862
+center = ["clock", "mpvpaper"]
+concave_edge_corners = false
+end = ["media", "spacer_1", "tray", "spacer_1", "battery", "session"]
+margin_edge = 4
 margin_ends = 0
-radius_bottom_left = 12
-radius_bottom_right = 12
+margin_opposite_edge = 2
+padding = 13
+radius = 0
+radius_bottom_left = 80
+radius_bottom_right = 80
 radius_top_left = 0
 radius_top_right = 0
-scale = 1.10
-start = [ "launcher", "clock", "spacer_1", "group:g1" ]
+scale = 1.1
+start = ["workspaces", "spacer_1", "group:g1"]
 thickness = 35
 
-    [[bar.default.capsule_group]]
-    border = ""
-    fill = "on_secondary"
-    id = "g1"
-    members = [ "temp", "sysmon_2", "sysmon_3" ]
-    opacity = 1.0
-    padding = 6.0
+[[bar.default.capsule_group]]
+accordion = false
+accordion_direction = "end"
+border = ""
+border_width = 1.0
+enabled = false
+fill = "on_secondary"
+id = "g1"
+members = ["temp", "sysmon_2", "sysmon_3"]
+opacity = 1.0
+padding = 6.0
+
+[control_center]
+hidden_tabs = [
+    "monitor",
+    "bluetooth",
+    "weather",
+    "calendar",
+    "notifications",
+    "screen-time",
+]
+shortcuts = []
+width = 950
+
+[lockscreen]
+enabled = false
+fingerprint = false
+transition = ["melt"]
+transition_duration = 1000
+wallpaper = "/home/cyzmix/Downloads/wallhaven-gwv8me_1920x1080.png"
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-widget-0000000000000001",
+]
+
+[lockscreen_widgets.grid]
+cell_size = 8
+major_interval = 4
+visible = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+box_height = 70.0
+box_width = 400.0
+cx = 960.0
+cy = 756.0001220703125
+output = "eDP-1"
+placement_height = 1080.0
+placement_width = 1920.0
+rotation = 0.0
+type = "login_box"
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+background_color = "surface_container"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "compact"
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = false
+show_media_controls = true
+show_password_reveal = true
+show_session_buttons = true
+show_unlock_hint = true
+show_weather = false
+
+[lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+box_height = 176.0
+box_width = 368.0
+cx = 960.0
+cy = 444.0
+output = "eDP-1"
+placement_height = 1080.0
+placement_width = 1920.0
+rotation = 0.0
+type = "clock"
+
+[lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+clock_style = "digital"
+format = "{:%H:%M}"
+
+[plugin_settings."noctalia/mpvpaper"]
+auto_pause = "max"
+picker_layer = "overlay"
+picker_placement = "floating"
+run_as_systemd = true
+video_directory = "/home/cyzmix/Videos/wallpapers"
+
+[plugins]
+enabled = []
 
 [shell]
 clipboard_image_action_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
+corner_radius_scale = 0.800000011920929
 launch_apps_as_systemd_services = true
+password_style = "random"
 polkit_agent = true
 settings_show_advanced = true
 
-    [shell.greeter_sync]
-    auto_sync = false
+[shell.greeter_sync]
+auto_sync = true
 
-    [shell.panel]
-    open_near_click_control_center = true
-    session_placement = "floating"
-    session_position = "center"
+[shell.launcher]
+category_icons_only = true
+show_navigation_labels = false
+show_session_button = false
+show_settings_button = false
 
-    [shell.screenshot]
-    copy_to_clipboard = false
-    pipe_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
-    pipe_to_command = true
-    save_to_file = false
+[shell.panel]
+control_center_placement = "floating"
+open_near_click_control_center = true
+session_placement = "floating"
+session_position = "center"
 
-    [[shell.session.actions]]
-    action = "lock"
-    countdown_seconds = 0.0
-    enabled = true
-    shortcut = "1"
-    variant = "default"
+[shell.screenshot]
+copy_to_clipboard = false
+pipe_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
+pipe_to_command = true
+save_to_file = false
 
-    [[shell.session.actions]]
-    action = "logout"
-    countdown_seconds = 0.0
-    enabled = true
-    shortcut = "2"
-    variant = "default"
+[[shell.session.actions]]
+action = "lock"
+command = "sh -c 'pidof hyprlock || hyprlock'"
+countdown_seconds = 0.0
+enabled = true
+variant = "default"
 
-    [[shell.session.actions]]
-    action = "lock_and_suspend"
-    countdown_seconds = 3.0
-    enabled = true
-    shortcut = "3"
-    variant = "default"
+[[shell.session.actions]]
+action = "command"
+command = "pidof hyprlock || hyprlock"
+countdown_seconds = 0.0
+enabled = true
+glyph = "lock-password"
+label = "Lock"
+variant = "default"
 
-    [[shell.session.actions]]
-    action = "reboot"
-    countdown_seconds = 3.0
-    enabled = true
-    shortcut = "4"
-    variant = "default"
+[[shell.session.actions]]
+action = "lock_and_suspend"
+command = "systemctl suspend"
+countdown_seconds = 0.0
+enabled = true
+variant = "default"
 
-    [[shell.session.actions]]
-    action = "shutdown"
-    countdown_seconds = 3.0
-    enabled = true
-    shortcut = "5"
-    variant = "destructive"
+[[shell.session.actions]]
+action = "command"
+command = "hyprlock & sleep 1 && systemctl suspend"
+countdown_seconds = 0.0
+enabled = true
+glyph = "zzz"
+label = "Sleep"
+variant = "default"
+
+[[shell.session.actions]]
+action = "logout"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "2"
+variant = "default"
+
+[[shell.session.actions]]
+action = "reboot"
+countdown_seconds = 3.0
+enabled = true
+shortcut = "4"
+variant = "default"
+
+[[shell.session.actions]]
+action = "shutdown"
+countdown_seconds = 3.0
+enabled = true
+shortcut = "5"
+variant = "destructive"
 
 [system.monitor]
 gpu_poll_seconds = 2
 
 [theme]
+builtin = "Noctalia"
 mode = "dark"
 source = "wallpaper"
-wallpaper_scheme = "m3-tonal-spot"
+wallpaper_scheme = "m3-monochrome"
 
-    [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "qt", "alacritty" ]
+[theme.templates]
+builtin_ids = [
+    "btop",
+    "gtk3",
+    "gtk4",
+    "hyprland",
+    "kcolorscheme",
+    "kitty",
+    "qt",
+]
+
+[wallpaper]
+directory = "/home/cyzmix/Pictures/wallpapers"
+transition = ["disc"]
+
+[wallpaper.default]
+path = "/home/cyzmix/Pictures/wallpapers/wallhaven-xewl8o.jpg"
+
+[wallpaper.last]
+path = "/home/cyzmix/Pictures/wallpapers/wallhaven-xewl8o.jpg"
+
+[wallpaper.monitors.eDP-1]
+path = "/home/cyzmix/Pictures/wallpapers/wallhaven-xewl8o.jpg"
+
+[[wallpaper.favorite]]
+path = "/home/cyzmix/Pictures/wallpapers/wallhaven-xewl8o.jpg"
+
+[weather]
+effects = false
+
+[widget.active_window]
+enabled = false
 
 [widget.clock]
+capsule_padding = 18
 color = "secondary"
-format = "{:%H:%M %A %m/%d/%y}"
+format = "{:%H:%M  - %m/%d/%y}"
+scale = 0.9500000000000001
 
 [widget.launcher]
 color = "secondary"
 
 [widget.media]
+enabled = false
+hide_when_idle = true
 hide_when_no_media = true
 title_scroll = "on_hover"
+
+[widget.mpvpaper]
+enabled = false
+type = "noctalia/mpvpaper:mpvpaper"
 
 [widget.network]
 color = "secondary"
@@ -108,12 +279,11 @@ color = "secondary"
 
 [widget.session]
 color = "error"
+enabled = false
 
 [widget.spacer_1]
+enabled = false
 type = "spacer"
-
-[widget.temp]
-show_value = false
 
 [widget.sysmon_2]
 glyph = "gpu-usage"
@@ -126,6 +296,9 @@ glyph = "cpu-2"
 stat = "ram_used"
 type = "sysmon"
 
+[widget.temp]
+show_value = false
+
 [widget.tray]
 capsule = true
 capsule_fill = "on_secondary"
@@ -137,6 +310,8 @@ color = "secondary"
 active_pill_size = 2.5
 capsule = true
 capsule_fill = "on_primary"
+capsule_padding = 12
 inactive_pill_size = 1.0
-pill_scale = 0.80
+pill_scale = 0.8
 show_labels = false
+show_tooltip = false
