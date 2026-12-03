@@ -76,7 +76,7 @@ save_to_file = false
 
 [[shell.session.actions]]
 action = "command"
-command = "${XDG_BIN_HOME:-$HOME/.local/bin}/lock-live.sh & systemctl suspend"
+command = "$HOME/.local/bin/lock-live.sh & systemctl suspend"
 countdown_seconds = 0.0
 enabled = true
 glyph = "zzz"
@@ -86,7 +86,7 @@ variant = "default"
 
 [[shell.session.actions]]
 action = "command"
-command = "${XDG_BIN_HOME:-$HOME/.local/bin}/lock-live.sh"
+command = "$HOME/.local/bin/lock-live.sh"
 countdown_seconds = 0.0
 enabled = true
 glyph = "lock-password"
@@ -137,11 +137,11 @@ builtin_ids = [
 
 
 [wallpaper]
-directory = "${XDG_PICTURES_DIR:-$HOME/Pictures}/wallpapers"
+directory = "$HOME/Pictures/wallpapers"
 transition = ["disc"]
 
 [wallpaper.default]
-path = "${XDG_PICTURES_DIR:-$HOME/Pictures}/wallpapers/wallhaven-xewl8o.jpg"
+path = "$HOME/wallpapers/wallhaven-xewl8o.jpg"
 
 [weather]
 effects = false
