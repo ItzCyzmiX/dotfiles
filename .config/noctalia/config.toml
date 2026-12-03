@@ -118,13 +118,6 @@ type = "clock"
 clock_style = "digital"
 format = "{:%H:%M}"
 
-[plugin_settings."noctalia/mpvpaper"]
-auto_pause = "max"
-picker_layer = "overlay"
-picker_placement = "floating"
-run_as_systemd = true
-video_directory = "/home/cyzmix/Videos/wallpapers"
-
 [plugins]
 enabled = []
 
@@ -135,9 +128,6 @@ launch_apps_as_systemd_services = true
 password_style = "random"
 polkit_agent = true
 settings_show_advanced = true
-
-[shell.greeter_sync]
-auto_sync = true
 
 [shell.launcher]
 category_icons_only = true
@@ -218,20 +208,12 @@ builtin_ids = [
     "qt",
 ]
 
+
 [wallpaper]
 directory = "/home/cyzmix/Pictures/wallpapers"
 transition = ["disc"]
 
 [wallpaper.default]
-path = "/home/cyzmix/Pictures/wallpapers/wallhaven-xewl8o.jpg"
-
-[wallpaper.last]
-path = "/home/cyzmix/Pictures/wallpapers/wallhaven-xewl8o.jpg"
-
-[wallpaper.monitors.eDP-1]
-path = "/home/cyzmix/Pictures/wallpapers/wallhaven-xewl8o.jpg"
-
-[[wallpaper.favorite]]
 path = "/home/cyzmix/Pictures/wallpapers/wallhaven-xewl8o.jpg"
 
 [weather]
