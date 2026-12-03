@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-
+output_dir="${XDG_VIDEOS_DIR:-$HOME/Videos}/Recordings"
+mkdir -p "$output_dir"
 timestamp=$(date +%Y%m%d_%H%M%S)
-out="/home/cyzmix/Videos/Recordings/rec_${timestamp}.mp4"
+out="${output_dir}/rec_${timestamp}.mp4"
 
 orig_sink=$(pactl get-default-sink)
 orig_source=$(pactl get-default-source)

@@ -3,8 +3,6 @@
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd --all")
-    hl.exec_cmd("awww-daemon")
     hl.exec_cmd("noctalia")
     hl.exec_cmd("xhost +SI:localuser:root")
-    --    hl.exec_cmd('mpvpaper -o "loop --no-audio" ALL ~/Videos/wallpapers/reze-under-the-cherry-blossoms.1920x1080.mp4')
 end)

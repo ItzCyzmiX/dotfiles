@@ -94,7 +94,7 @@ hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(noctCall .. "panel-toggle launch
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(noctCall .. "session lock"))
 hl.bind(mainMod .. " + ALT + C", hl.dsp.exec_cmd(noctCall .. "panel-toggle session"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. ' --title "recorder" record'))
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd('pkill -f "kitty --title recorder"'))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd('pkill -f "' .. TERMINAL .. ' --title recorder"'))
 ---------------------------
 ---- HARDWARE CONTROLS ----
 ---------------------------

@@ -1,5 +1,5 @@
 [accessibility]
-ui_scale = 0.8500000052154064
+ui_scale = 0.85
 
 [audio]
 enable_sounds = false
@@ -14,7 +14,7 @@ capsule_border_width = 0.0
 capsule_padding = 11.0
 capsule_radius = 14
 capsule_thickness = 0.819999985396862
-center = ["clock", "mpvpaper"]
+center = ["clock"]
 concave_edge_corners = false
 end = ["media", "spacer_1", "tray", "spacer_1", "battery", "session"]
 margin_edge = 4
@@ -27,20 +27,8 @@ radius_bottom_right = 80
 radius_top_left = 0
 radius_top_right = 0
 scale = 1.1
-start = ["workspaces", "spacer_1", "group:g1"]
+start = ["workspaces"]
 thickness = 35
-
-[[bar.default.capsule_group]]
-accordion = false
-accordion_direction = "end"
-border = ""
-border_width = 1.0
-enabled = false
-fill = "on_secondary"
-id = "g1"
-members = ["temp", "sysmon_2", "sysmon_3"]
-opacity = 1.0
-padding = 6.0
 
 [control_center]
 hidden_tabs = [
@@ -56,67 +44,6 @@ width = 950
 
 [lockscreen]
 enabled = false
-fingerprint = false
-transition = ["melt"]
-transition_duration = 1000
-wallpaper = "/home/cyzmix/Downloads/wallhaven-gwv8me_1920x1080.png"
-
-[lockscreen_widgets]
-enabled = true
-schema_version = 2
-widget_order = [
-    "lockscreen-login-box@eDP-1",
-    "lockscreen-widget-0000000000000001",
-]
-
-[lockscreen_widgets.grid]
-cell_size = 8
-major_interval = 4
-visible = true
-
-[lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-box_height = 70.0
-box_width = 400.0
-cx = 960.0
-cy = 756.0001220703125
-output = "eDP-1"
-placement_height = 1080.0
-placement_width = 1920.0
-rotation = 0.0
-type = "login_box"
-
-[lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-background_color = "surface_container"
-background_opacity = 0.88
-background_radius = 12.0
-center_password_text = false
-input_opacity = 1.0
-input_radius = 6.0
-layout = "compact"
-show_caps_lock = true
-show_keyboard_layout = true
-show_login_button = true
-show_media = false
-show_media_controls = true
-show_password_reveal = true
-show_session_buttons = true
-show_unlock_hint = true
-show_weather = false
-
-[lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
-box_height = 176.0
-box_width = 368.0
-cx = 960.0
-cy = 444.0
-output = "eDP-1"
-placement_height = 1080.0
-placement_width = 1920.0
-rotation = 0.0
-type = "clock"
-
-[lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
-clock_style = "digital"
-format = "{:%H:%M}"
 
 [plugins]
 enabled = []
@@ -149,7 +76,7 @@ save_to_file = false
 
 [[shell.session.actions]]
 action = "command"
-command = "/home/cyzmix/.local/bin/lock-live.sh & systemctl suspend"
+command = "${XDG_PICTURES_DIR:-$HOME}/.local/bin/lock-live.sh & systemctl suspend"
 countdown_seconds = 0.0
 enabled = true
 glyph = "zzz"
@@ -159,7 +86,7 @@ variant = "default"
 
 [[shell.session.actions]]
 action = "command"
-command = "/home/cyzmix/.local/bin/lock-live.sh"
+command = "${XDG_PICTURES_DIR:-$HOME}/.local/bin/lock-live.sh"
 countdown_seconds = 0.0
 enabled = true
 glyph = "lock-password"
@@ -210,11 +137,11 @@ builtin_ids = [
 
 
 [wallpaper]
-directory = "/home/cyzmix/Pictures/wallpapers"
+directory = "${XDG_PICTURES_DIR:-$HOME/Pictures}/wallpapers"
 transition = ["disc"]
 
 [wallpaper.default]
-path = "/home/cyzmix/Pictures/wallpapers/wallhaven-xewl8o.jpg"
+path = "${XDG_PICTURES_DIR:-$HOME/Pictures}/wallpapers/wallhaven-xewl8o.jpg"
 
 [weather]
 effects = false
@@ -237,10 +164,6 @@ hide_when_idle = true
 hide_when_no_media = true
 title_scroll = "on_hover"
 
-[widget.mpvpaper]
-enabled = false
-type = "noctalia/mpvpaper:mpvpaper"
-
 [widget.network]
 color = "secondary"
 
@@ -254,17 +177,6 @@ enabled = false
 [widget.spacer_1]
 enabled = false
 type = "spacer"
-
-[widget.sysmon_2]
-glyph = "gpu-usage"
-show_value = false
-stat = "gpu_temp"
-type = "sysmon"
-
-[widget.sysmon_3]
-glyph = "cpu-2"
-stat = "ram_used"
-type = "sysmon"
 
 [widget.temp]
 show_value = false
