@@ -44,7 +44,7 @@ My personal **Hyprland and Noctalia Shell** setup.
 - mpv
 - Kitty
 - Dolphin
-- Firefox
+- Firefox (Mod Blur)
 - btop
 - swash
 - Quickshell (for the Wallpaper Carousel plugin)
@@ -96,6 +96,8 @@ For Bash or Zsh:
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
 ```
+
+For firefox, install [Mod Blur](https://github.com/datguypiko/Firefox-Mod-Blur)
 
 Also, please note that:
 
