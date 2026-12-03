@@ -76,7 +76,7 @@ save_to_file = false
 
 [[shell.session.actions]]
 action = "command"
-command = "${XDG_PICTURES_DIR:-$HOME}/.local/bin/lock-live.sh & systemctl suspend"
+command = "${XDG_BIN_HOME:-$HOME/.local/bin}/lock-live.sh & systemctl suspend"
 countdown_seconds = 0.0
 enabled = true
 glyph = "zzz"
@@ -86,7 +86,7 @@ variant = "default"
 
 [[shell.session.actions]]
 action = "command"
-command = "${XDG_PICTURES_DIR:-$HOME}/.local/bin/lock-live.sh"
+command = "${XDG_BIN_HOME:-$HOME/.local/bin}/lock-live.sh"
 countdown_seconds = 0.0
 enabled = true
 glyph = "lock-password"
