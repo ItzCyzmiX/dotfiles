@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+
+timestamp=$(date +%Y%m%d_%H%M%S)
+out="/home/cyzmix/Videos/Recordings/rec_${timestamp}.mp4"
+
+orig_sink=$(pactl get-default-sink)
+orig_source=$(pactl get-default-source)
+ids=()
+rec_pid=""
+
+unload_stale() {
+    for id in $(pactl list short modules | awk '/sink_name=combined|sink=combined/ {print $1}'); do
+        pactl unload-module "$id" 2>/dev/null
+    done
+}
+
+stop_recording() {
+    if [[ -n "$rec_pid" ]] && kill -0 "$rec_pid" 2>/dev/null; then
+        kill -INT "$rec_pid"
+        wait "$rec_pid"   # let it finish writing the file
+    fi
+}
+
+cleanup() {
+    trap '' INT TERM
+    stop_recording
+    for id in "${ids[@]}"; do
+        pactl unload-module "$id" 2>/dev/null
+    done
+    unload_stale
+    pactl set-default-sink "$orig_sink" 2>/dev/null
+    pactl set-default-source "$orig_source" 2>/dev/null
+    echo "Done."
+}
+
+trap 'exit' INT TERM
+trap cleanup EXIT
+
+unload_stale
+
+ids+=("$(pactl load-module module-null-sink sink_name=combined rate=48000 channels=2 format=float32le sink_properties=device.description=Combined)")
+ids+=("$(pactl load-module module-loopback source="$orig_sink.monitor" sink=combined latency_msec=40 adjust_time=0)")
+# ids+=("$(pactl load-module module-loopback source="$orig_source" sink=combined latency_msec=40 adjust_time=0)")
+
+wl-screenrec --audio --audio-device combined.monitor --codec avc -b "2 MB" -m 60 -f "$out" --low-power=off "$@" &
+rec_pid=$!
+
+echo "Recording to $out... press q to stop."
+
+while kill -0 "$rec_pid" 2>/dev/null; do
+    if read -rsn1 -t 0.5 key && [[ "$key" == "q" ]]; then
+        break
+    fi
+done
